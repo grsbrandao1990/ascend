@@ -1,4 +1,5 @@
 import { LoginForm } from "@/components/auth/LoginForm";
+import GhostFibers from "@/components/backgrounds/GhostFibers";
 
 export const metadata = {
   title: "Entrar — Ascend",
@@ -6,13 +7,28 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background p-4">
-      <div className="w-full max-w-sm">
+    <main className="relative min-h-screen overflow-hidden bg-background flex items-center justify-center p-4">
+      <GhostFibers
+        className="absolute inset-0"
+        lineColor="#322241"
+        glowColor="#7C5CFC"
+        scale={1.69}
+        rotationSpeed={-0.4}
+        layers={2}
+        waveSpeed={-1.2}
+        twist={0.11}
+        dpr={0.75}
+        fps={30}
+      />
+
+      <div className="relative z-10 w-full max-w-sm rounded-xl border border-border bg-surface/60 backdrop-blur-xl shadow-2xl p-8">
         <div className="mb-8 text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground mb-2">
-            Ascend
-          </h1>
-          <p className="text-sm text-muted">
+          <img
+            src="/logo-horizontal.svg"
+            alt="Ascend"
+            className="h-9 w-auto mx-auto mb-3"
+          />
+          <p className="text-sm text-on-surface-variant">
             Sua produtividade, com a progressão de um RPG.
           </p>
         </div>
