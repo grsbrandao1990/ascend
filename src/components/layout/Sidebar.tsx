@@ -1,6 +1,18 @@
 "use client";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Calendar, List, Kanban, Search, User, Settings, Users } from "lucide-react";
+import {
+  CalendarDays,
+  Calendar,
+  List,
+  Kanban,
+  Search,
+  User,
+  Settings,
+  Users,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from "lucide-react";
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { ProjectList } from "@/components/projects/ProjectList";
@@ -16,22 +28,54 @@ const navItems = [
   { href: "/settings", icon: Settings, label: "Config." },
 ];
 
+const STORAGE_KEY = "ascend:sidebar-collapsed";
+
 export function Sidebar() {
   const pathname = usePathname();
   const myProfile = useQuery(api.userProfiles.getMyProfile);
   const isMaster = myProfile?.role === "master";
+  const [collapsed, setCollapsed] = useState(false);
+
+  // Read the saved preference after mount (avoids a server/client hydration mismatch).
+  useEffect(() => {
+    if (localStorage.getItem(STORAGE_KEY) === "1") setCollapsed(true);
+  }, []);
+
+  function toggle() {
+    setCollapsed((prev) => {
+      const next = !prev;
+      localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
+      return next;
+    });
+  }
 
   return (
-    <aside className="w-56 flex-shrink-0 border-r border-border bg-surface flex flex-col h-full">
-      <div className="px-4 py-4 border-b border-border flex items-center">
+    <aside
+      className={`${collapsed ? "w-16" : "w-56"} flex-shrink-0 border-r border-border bg-surface flex flex-col h-full overflow-hidden transition-[width] duration-300 ease-in-out`}
+    >
+      <div
+        className={`border-b border-border ${collapsed ? "flex flex-col items-center gap-2 px-2 py-4" : "flex items-center justify-between gap-2 px-4 py-4"}`}
+      >
         <img
-          src="/logo-horizontal.svg"
+          src={collapsed ? "/logo-square.svg" : "/logo-horizontal.svg"}
           alt="Ascend"
-          className="h-10 w-auto max-w-full"
+          className={collapsed ? "h-8 w-8" : "h-10 w-auto max-w-full"}
         />
+        <button
+          onClick={toggle}
+          className="p-1.5 rounded-md hover:bg-surface-raised text-on-surface-variant hover:text-on-surface transition-colors flex-shrink-0"
+          aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
+          title={collapsed ? "Expandir menu" : "Recolher menu"}
+        >
+          {collapsed ? (
+            <PanelLeftOpen className="w-4 h-4" />
+          ) : (
+            <PanelLeftClose className="w-4 h-4" />
+          )}
+        </button>
       </div>
 
-      <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
+      <nav className="flex-1 p-2 space-y-1 overflow-y-auto overflow-x-hidden">
         {navItems.map(({ href, icon, label }) => (
           <NavItem
             key={href}
@@ -39,6 +83,7 @@ export function Sidebar() {
             icon={icon}
             label={label}
             isActive={pathname === href || pathname.startsWith(href + "/")}
+            collapsed={collapsed}
           />
         ))}
 
@@ -48,10 +93,11 @@ export function Sidebar() {
             icon={Users}
             label="Equipe"
             isActive={pathname === "/admin" || pathname.startsWith("/admin/")}
+            collapsed={collapsed}
           />
         )}
 
-        <ProjectList />
+        {!collapsed && <ProjectList />}
       </nav>
     </aside>
   );
