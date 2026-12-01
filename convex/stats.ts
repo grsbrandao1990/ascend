@@ -56,10 +56,13 @@ export const get = query({
     const weekEnd = weekEndInSP();
     const monthStart = monthStartInSP();
 
+    // A semana pode começar no mês anterior (ex.: segunda 30/11, mês começa 01/12)
+    const rangeStart = weekStart < monthStart ? weekStart : monthStart;
+
     const completions = await ctx.db
       .query("taskCompletions")
       .withIndex("by_user_date", (q) =>
-        q.eq("userId", userId).gte("completionDate", monthStart)
+        q.eq("userId", userId).gte("completionDate", rangeStart)
       )
       .collect();
 
