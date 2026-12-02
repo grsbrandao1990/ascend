@@ -19,13 +19,7 @@ export function XpToast({ xpAwarded, onDismiss }: XpToastProps) {
       className="fixed bottom-6 right-6 z-40 pointer-events-none"
     >
       <div
-        className="toast-enter flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold"
-        style={{
-          background: "rgba(45,212,191,0.12)",
-          border: "1px solid rgba(45,212,191,0.35)",
-          color: "#2DD4BF",
-          boxShadow: "0 0 16px 2px rgba(45,212,191,0.2)",
-        }}
+        className="toast-enter flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold tracking-wide text-primary bg-background border border-primary/60"
       >
         +{xpAwarded} XP
       </div>

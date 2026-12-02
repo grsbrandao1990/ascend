@@ -1,9 +1,9 @@
 export type Priority = "p1" | "p2" | "p3";
 
 export const PRIORITY_CONFIG: Record<Priority, { label: string; color: string }> = {
-  p1: { label: "Urgente", color: "#F2555A" },
-  p2: { label: "Importante", color: "#F5A623" },
-  p3: { label: "Resolver", color: "#5B9DF9" },
+  p1: { label: "Urgente", color: "#D05555" },
+  p2: { label: "Importante", color: "#CFA567" },
+  p3: { label: "Resolver", color: "#648995" },
 };
 
 export const PRIORITY_ORDER: Record<Priority, number> = { p1: 0, p2: 1, p3: 2 };

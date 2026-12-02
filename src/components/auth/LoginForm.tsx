@@ -35,14 +35,16 @@ export function LoginForm() {
   }
 
   const inputClass =
-    "w-full px-3 py-2 rounded-md border border-border bg-surface text-on-surface placeholder:text-on-surface-variant text-sm focus:outline-none focus:ring-2 focus:ring-primary";
+    "w-full px-3.5 py-3 rounded-sm border border-[#5F5F5F] bg-surface text-on-surface placeholder:text-[#8A8A8A] text-[13px] focus:outline-none focus:border-primary";
+  const labelClass =
+    "block text-[10px] font-bold uppercase tracking-[0.16em] text-on-surface-variant mb-2";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div>
         <label
           htmlFor="email"
-          className="block text-sm font-medium text-on-surface mb-1"
+          className={labelClass}
         >
           E-mail
         </label>
@@ -61,7 +63,7 @@ export function LoginForm() {
       <div>
         <label
           htmlFor="password"
-          className="block text-sm font-medium text-on-surface mb-1"
+          className={labelClass}
         >
           Senha
         </label>
@@ -83,7 +85,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={isLoading || !email || !password}
-        className="w-full py-2 px-4 rounded-md bg-primary text-on-primary text-sm font-medium disabled:opacity-50 hover:bg-primary-hover transition-colors cursor-pointer"
+        className="w-full py-3.5 px-4 rounded-sm bg-primary text-on-primary text-[11px] font-bold uppercase tracking-[0.2em] disabled:opacity-50 hover:bg-primary-hover transition-colors cursor-pointer"
       >
         {isLoading ? "Aguarda..." : isSignUp ? "Criar conta" : "Entrar"}
       </button>
@@ -94,9 +96,13 @@ export function LoginForm() {
           setIsSignUp(!isSignUp);
           setError(null);
         }}
-        className="w-full text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+        className="text-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
       >
-        {isSignUp ? "Já tem conta? Entrar" : "Primeira vez? Criar conta"}
+        {isSignUp ? (
+          <>Já tem conta? <b className="font-semibold text-primary">Entrar</b></>
+        ) : (
+          <>Primeira vez? <b className="font-semibold text-primary">Criar conta</b></>
+        )}
       </button>
     </form>
   );

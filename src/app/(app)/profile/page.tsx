@@ -29,7 +29,7 @@ function GoalCard({ label, count, target }: GoalCardProps) {
           className={`text-xs font-medium px-2 py-0.5 rounded-full ${
             done ? "text-accent" : "text-on-surface-variant"
           }`}
-          style={done ? { background: "rgba(45,212,191,0.12)" } : {}}
+          style={done ? { background: "rgba(207,165,103,0.14)" } : {}}
         >
           {done ? "Concluída" : `${count}/${target}`}
         </span>
@@ -37,10 +37,7 @@ function GoalCard({ label, count, target }: GoalCardProps) {
       <div className="h-1.5 rounded-full bg-surface-raised overflow-hidden">
         <div
           className="h-full rounded-full bg-accent transition-all duration-500"
-          style={{
-            width: `${pct}%`,
-            boxShadow: done ? "0 0 6px 1px rgba(45,212,191,0.5)" : undefined,
-          }}
+          style={{ width: `${pct}%` }}
         />
       </div>
     </div>

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import {
   CalendarDays,
   Calendar,
+  ChevronsUp,
   List,
   Kanban,
   Search,
@@ -56,11 +57,18 @@ export function Sidebar() {
       <div
         className={`border-b border-border ${collapsed ? "flex flex-col items-center gap-2 px-2 py-4" : "flex items-center justify-between gap-2 px-4 py-4"}`}
       >
-        <img
-          src={collapsed ? "/logo-square.svg" : "/logo-horizontal.svg"}
-          alt="Ascend"
-          className={collapsed ? "h-8 w-8" : "h-10 w-auto max-w-full"}
-        />
+        <div
+          className="flex items-center gap-3 text-primary"
+          role="img"
+          aria-label="Ascend"
+        >
+          <ChevronsUp className={collapsed ? "h-6 w-6" : "h-5 w-5"} aria-hidden="true" />
+          {!collapsed && (
+            <span className="text-sm font-bold uppercase tracking-[0.22em] text-on-surface">
+              Ascend
+            </span>
+          )}
+        </div>
         <button
           onClick={toggle}
           className="p-1.5 rounded-md hover:bg-surface-raised text-on-surface-variant hover:text-on-surface transition-colors flex-shrink-0"

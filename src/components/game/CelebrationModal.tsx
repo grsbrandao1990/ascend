@@ -1,5 +1,9 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { Target, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { Orbs } from "@/components/backgrounds/Orbs";
+import { buildOrbs, orbSetForLevel, type OrbSet } from "@/lib/orbs";
+import { getBadgeForLevel } from "@/lib/levelBadge";
 
 export type CelebrationVariant = "daily" | "weekly" | "monthly" | "levelup";
 
@@ -13,31 +17,35 @@ const DURATION = 4500;
 
 const CONTENT: Record<
   CelebrationVariant,
-  { icon: string; title: string; lines: string[] }
+  { Icon: LucideIcon; title: string; tagline: string; orbSet: OrbSet; seed: number }
 > = {
   daily: {
-    icon: "🎯",
-    title: "Parabéns!",
-    lines: ["Meta Diária atingida!", "Mantenha o foco na produtividade!"],
+    Icon: Target,
+    title: "Meta diária atingida",
+    tagline: "Mantenha o foco na produtividade.",
+    orbSet: "gold",
+    seed: 11,
   },
   weekly: {
-    icon: "🏆",
-    title: "Parabéns pela semana!",
-    lines: ["Continue assim!"],
+    Icon: Trophy,
+    title: "Meta da semana atingida",
+    tagline: "Continue assim.",
+    orbSet: "gold-indigo",
+    seed: 23,
   },
   monthly: {
-    icon: "🏆",
-    title: "Parabéns pelo mês!",
-    lines: ["Resultado incrível!", "Continue assim!"],
+    Icon: Trophy,
+    title: "Meta do mês atingida",
+    tagline: "Resultado incrível. Continue assim.",
+    orbSet: "gold-indigo",
+    seed: 47,
   },
   levelup: {
-    icon: "⚡",
-    title: "Lvl UP!",
-    lines: [
-      "Cada vez mais produtivo!",
-      "Parabéns por subir de nível!",
-      "Continue assim!",
-    ],
+    Icon: Zap,
+    title: "Subiu de nível",
+    tagline: "Cada vez mais produtivo. Continue assim.",
+    orbSet: "gold",
+    seed: 0,
   },
 };
 
@@ -51,75 +59,68 @@ export function CelebrationModal({
     return () => clearTimeout(t);
   }, [onDismiss]);
 
-  const { icon, title, lines } = CONTENT[variant];
-  const isLevelUp = variant === "levelup";
-  const glowRgb = isLevelUp ? "45,212,191" : "124,92,252";
-  const accentColor = isLevelUp ? "#2DD4BF" : "#7C5CFC";
+  const content = CONTENT[variant];
+  const { Icon, title, tagline } = content;
+  const isLevelUp = variant === "levelup" && level != null;
+  const badge = isLevelUp ? getBadgeForLevel(level) : null;
+
+  // Level up: os orbes seguem o rank (e a semente é o próprio nível). Demais: fixos por tipo.
+  const orbs = useMemo(
+    () =>
+      isLevelUp
+        ? buildOrbs(orbSetForLevel(level), level)
+        : buildOrbs(content.orbSet, content.seed),
+    [isLevelUp, level, content.orbSet, content.seed]
+  );
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{
-        backdropFilter: "blur(6px)",
-        WebkitBackdropFilter: "blur(6px)",
-        background: "rgba(0,0,0,0.55)",
-      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
       onClick={onDismiss}
     >
       <div
-        className="celebration-enter flex flex-col items-center gap-5 px-10 py-9 rounded-2xl max-w-sm w-full mx-6"
-        style={{
-          background: `rgba(${glowRgb},0.10)`,
-          border: `1px solid rgba(${glowRgb},0.35)`,
-          boxShadow: `0 0 80px 24px rgba(${glowRgb},0.18), inset 0 1px 0 rgba(255,255,255,0.06)`,
-        }}
+        role="dialog"
+        aria-label={title}
+        className="celebration-enter relative mx-6 flex min-h-[420px] w-full max-w-[720px] flex-col overflow-hidden rounded-lg border border-primary/40 bg-background sm:h-[480px]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Icon */}
-        <div
-          className="w-20 h-20 rounded-full flex items-center justify-center text-4xl"
-          style={{
-            background: `rgba(${glowRgb},0.15)`,
-            boxShadow: `0 0 32px 10px rgba(${glowRgb},0.28)`,
-          }}
-        >
-          {icon}
-        </div>
+        <Orbs orbs={orbs} />
 
-        {/* Text */}
-        <div className="flex flex-col items-center gap-2 text-center">
-          <p className="text-2xl font-bold text-on-surface">{title}</p>
+        <div className="relative flex flex-1 flex-col px-10 pt-10">
+          <div className="mb-8 flex h-[52px] w-[52px] items-center justify-center rounded-full border-[1.5px] border-primary text-on-surface">
+            <Icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
+          </div>
 
-          {isLevelUp && level != null && (
-            <p
-              className="text-5xl font-extrabold tabular-nums leading-none"
-              style={{ color: accentColor }}
-            >
-              {level}
-            </p>
+          <h2 className="text-2xl font-bold uppercase tracking-[0.1em] text-on-surface sm:text-[28px]">
+            {title}
+          </h2>
+
+          {isLevelUp && badge && (
+            <>
+              <p className="-ml-1 mt-3 text-[112px] font-bold leading-none tabular-nums text-primary">
+                {level}
+              </p>
+              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.16em] text-on-surface-variant">
+                {badge.name} · Níveis {badge.minLevel} a {badge.maxLevel}
+              </p>
+            </>
           )}
-
-          {lines.map((line, i) => (
-            <p
-              key={i}
-              className={`text-sm ${
-                i === 0 ? "text-on-surface" : "text-on-surface-variant"
-              }`}
-            >
-              {line}
-            </p>
-          ))}
         </div>
 
-        {/* Progress bar */}
-        <div className="w-full h-0.5 rounded-full bg-border overflow-hidden">
-          <div
-            className="h-full rounded-full"
-            style={{
-              backgroundColor: accentColor,
-              animation: `celebration-progress ${DURATION}ms linear forwards`,
-            }}
-          />
+        {/* Fio dourado e rodapé (o fio avança como contagem do tempo da celebração) */}
+        <div className="relative pl-10">
+          <div className="h-0.5 bg-primary/30">
+            <div
+              className="h-full bg-primary"
+              style={{ animation: `celebration-progress ${DURATION}ms linear forwards` }}
+            />
+          </div>
+          <div className="flex items-center justify-between py-4 pr-5">
+            <p className="text-xs text-on-surface/90">{tagline}</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-on-surface">
+              Ascend
+            </p>
+          </div>
         </div>
       </div>
     </div>

@@ -11,7 +11,7 @@ interface SpotlightOverlayProps {
  * hoverable ancestor so this fades in via group-hover.
  */
 export const SpotlightOverlay = forwardRef<HTMLSpanElement, SpotlightOverlayProps>(
-  ({ color = "rgba(124, 92, 252, 0.35)", size = 96 }, ref) => (
+  ({ color = "rgba(207, 165, 103, 0.30)", size = 96 }, ref) => (
     <span
       ref={ref}
       aria-hidden="true"
