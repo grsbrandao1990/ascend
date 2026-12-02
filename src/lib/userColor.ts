@@ -1,14 +1,16 @@
+// Cores de avatar: tons médios da paleta Vila 11, escolhidos para manter
+// contraste suficiente com as iniciais em branco.
 const AVATAR_COLORS = [
-  "#7C5CFC",
-  "#2DD4BF",
-  "#F5A623",
-  "#5B9DF9",
-  "#10B981",
-  "#EC4899",
-  "#F97316",
-  "#A78BFA",
-  "#34D399",
-  "#60A5FA",
+  "#A44941",
+  "#4F7482",
+  "#76608F",
+  "#7A5E27",
+  "#5C4B73",
+  "#3F6B63",
+  "#8C5A3C",
+  "#4A5A8A",
+  "#9A4F5B",
+  "#6B6B3A",
 ];
 
 export function getUserColor(userId: string): string {

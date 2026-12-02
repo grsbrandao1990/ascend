@@ -13,10 +13,7 @@ export function XpBar({ xpInLevel, xpNeeded }: XpBarProps) {
       <div className="flex-1 h-1.5 rounded-full bg-surface-raised overflow-hidden">
         <div
           className="h-full rounded-full bg-accent transition-all duration-500"
-          style={{
-            width: `${pct}%`,
-            boxShadow: "0 0 6px 1px rgba(45,212,191,0.5)",
-          }}
+          style={{ width: `${pct}%` }}
         />
       </div>
       <span className="text-xs text-on-surface-variant tabular-nums whitespace-nowrap">

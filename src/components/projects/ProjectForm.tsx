@@ -5,8 +5,8 @@ import { api } from "@convex/_generated/api";
 import { Dialog } from "@/components/ui/Dialog";
 
 const PROJECT_COLORS = [
-  "#7C5CFC", "#A78BFA", "#E879F9", "#EC4899", "#F43F5E", "#FB923C", "#FBBF24",
-  "#4ADE80", "#34D399", "#2DD4BF", "#38BDF8", "#60A5FA", "#F5A623", "#94A3B8",
+  "#CFA567", "#D8B578", "#C39579", "#CA6C5A", "#A44941", "#D4837A", "#8B73A4",
+  "#B79BD0", "#648995", "#7FA3AE", "#4A5A8A", "#B4B4B4", "#8A8A8A", "#F0F0F0",
 ];
 
 interface ProjectFormProps {

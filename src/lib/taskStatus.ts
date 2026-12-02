@@ -3,10 +3,10 @@ export type TaskStatus = "todo" | "doing" | "waiting" | "done";
 // Raw hex (not CSS vars) so callers can append an alpha suffix, e.g. `${color}22`,
 // the same trick nlpPriority.ts and AssigneeFilter use for tinted backgrounds.
 export const STATUS_CONFIG: Record<TaskStatus, { label: string; color: string }> = {
-  todo: { label: "A Fazer", color: "#A0A0B8" },
-  doing: { label: "Fazendo", color: "#5B9DF9" },
-  waiting: { label: "Aguardando Retorno/Aprovação", color: "#F5A623" },
-  done: { label: "Concluído", color: "#4ADE80" },
+  todo: { label: "A Fazer", color: "#B4B4B4" },
+  doing: { label: "Fazendo", color: "#648995" },
+  waiting: { label: "Aguardando Retorno/Aprovação", color: "#8B73A4" },
+  done: { label: "Concluído", color: "#CFA567" },
 };
 
 export const STATUSES: TaskStatus[] = ["todo", "doing", "waiting", "done"];
